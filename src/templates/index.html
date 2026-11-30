@@ -28,6 +28,7 @@
             <th>Nimi</th>
             <th>Saldo</th>
             <th>Tilavuus</th>
+            <th>Vapaa tila</th>
             <th>Lisää tavaraa</th>
             <th>Ota tavaraa</th>
           </tr>
@@ -38,6 +39,7 @@
               <td>{{ name }}</td>
               <td>{{ warehouse.saldo }}</td>
               <td>{{ warehouse.tilavuus }}</td>
+              <td>{{ warehouse.paljonko_mahtuu() }}</td>
               <td>
                 <form action="{{ url_for('add_stock', warehouse_id=loop.index0) }}" method="post">
                   <label for="add-{{ loop.index0 }}">Määrä</label>

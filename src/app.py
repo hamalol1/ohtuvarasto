@@ -37,9 +37,11 @@ def create_app():
     def create_warehouse():
         name = request.form.get("name", "").strip()
         capacity = _positive_number(request.form.get("capacity"))
-        if not name or capacity is None:
-            flash("Anna varastolle nimi ja positiivinen tilavuus.", "error")
-        else:
+        if not name:
+            flash("Anna varastolle nimi.", "error")
+        if capacity is None:
+            flash("Tilavuuden tulee olla positiivinen luku.", "error")
+        if name and capacity is not None:
             warehouses.append((name, Varasto(capacity)))
         return redirect(url_for("index"))
 
@@ -49,7 +51,7 @@ def create_app():
             abort(404)
         amount = _positive_number(request.form.get("amount"))
         if amount is None:
-            flash("Anna lisättäväksi positiivinen määrä.", "error")
+            flash("Määrän tulee olla positiivinen luku.", "error")
         else:
             warehouses[warehouse_id][1].lisaa_varastoon(amount)
         return redirect(url_for("index"))
@@ -60,7 +62,7 @@ def create_app():
             abort(404)
         amount = _positive_number(request.form.get("amount"))
         if amount is None:
-            flash("Anna otettavaksi positiivinen määrä.", "error")
+            flash("Määrän tulee olla positiivinen luku.", "error")
         else:
             warehouses[warehouse_id][1].ota_varastosta(amount)
         return redirect(url_for("index"))
