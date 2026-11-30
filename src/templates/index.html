@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="utf-8">
+    <title>Varastot</title>
+  </head>
+  <body>
+    <h1>Varastot</h1>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="{{ category }}">{{ message }}</p>
+    {% endfor %}
+
+    <h2>Luo varasto</h2>
+    <form action="{{ url_for('create_warehouse') }}" method="post">
+      <label for="name">Nimi</label>
+      <input id="name" name="name" required>
+      <label for="capacity">Tilavuus</label>
+      <input id="capacity" name="capacity" type="number" min="0.01" step="any" required>
+      <button type="submit">Luo varasto</button>
+    </form>
+
+    <h2>Varastoluettelo</h2>
+    {% if warehouses %}
+      <table>
+        <thead>
+          <tr>
+            <th>Nimi</th>
+            <th>Saldo</th>
+            <th>Tilavuus</th>
+            <th>Vapaa tila</th>
+            <th>Lisää tavaraa</th>
+            <th>Ota tavaraa</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for name, warehouse in warehouses %}
+            <tr>
+              <td>{{ name }}</td>
+              <td>{{ warehouse.saldo }}</td>
+              <td>{{ warehouse.tilavuus }}</td>
+              <td>{{ warehouse.paljonko_mahtuu() }}</td>
+              <td>
+                <form action="{{ url_for('add_stock', warehouse_id=loop.index0) }}" method="post">
+                  <label for="add-{{ loop.index0 }}">Määrä</label>
+                  <input id="add-{{ loop.index0 }}" name="amount" type="number" min="0.01" step="any" required>
+                  <button type="submit">Lisää</button>
+                </form>
+              </td>
+              <td>
+                <form action="{{ url_for('take_stock', warehouse_id=loop.index0) }}" method="post">
+                  <label for="take-{{ loop.index0 }}">Määrä</label>
+                  <input id="take-{{ loop.index0 }}" name="amount" type="number" min="0.01" step="any" required>
+                  <button type="submit">Ota</button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p>Varastoja ei ole vielä luotu.</p>
+    {% endif %}
+  </body>
+</html>
